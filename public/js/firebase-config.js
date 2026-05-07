@@ -6,13 +6,12 @@
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyAAzbAdq3a0sYrb2CkDwbo5U4u2prTUgRo",
-  authDomain: "fileshare-5a45c.firebaseapp.com",
-  projectId: "fileshare-5a45c",
-  storageBucket: "fileshare-5a45c.firebasestorage.app",
-  messagingSenderId: "21898232226",
-  appId: "1:21898232226:web:f7c7644824799337cdb2fb",
-  measurementId: "G-SNPXS1T4PY"
+  apiKey: "AIzaSyBuz2XV9azVTKNHbo3HGtIAak6G8tQ0qHk",
+  authDomain: "fileshare-e2620.firebaseapp.com",
+  projectId: "fileshare-e2620",
+  storageBucket: "fileshare-e2620.firebasestorage.app",
+  messagingSenderId: "505093554321",
+  appId: "1:505093554321:web:22b128b7f61b6ec881ff30"
 };
 
 // Initialize Firebase (using compat SDK)
