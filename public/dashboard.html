@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VaultShare - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <header class="dash-topbar">
+    <div>
+      <p class="eyebrow">Secure Operations</p>
+      <h1>Encrypted File Command</h1>
+    </div>
+    <div class="topbar-right">
+      <span id="navUsername" class="nav-email">Loading...</span>
+      <button class="btn-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="dash-grid">
+    <section class="hero-tile upload-tile">
+      <div class="tile-head">
+        <h2>Upload and Encrypt</h2>
+        <p>Drop files below and route encrypted payloads securely.</p>
+      </div>
+
+      <div class="upload-zone" id="uploadZone"
+        ondrop="handleDrop(event)"
+        ondragover="event.preventDefault()"
+        ondragenter="this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')">
+        <p class="upload-title">Drag and drop files here</p>
+        <p class="upload-sub">or select manually from your device</p>
+        <label class="btn-primary btn-inline">
+          Select Files
+          <input type="file" id="fileInput" multiple hidden onchange="handleFileSelect(event)" />
+        </label>
+      </div>
+
+      <div id="fileQueue" class="file-queue"></div>
+
+      <div id="uploadControls" class="upload-controls" style="display:none;">
+        <div class="form-group inline">
+          <label for="shareTarget">Share to email (optional)</label>
+          <input type="email" id="shareTarget" placeholder="recipient@company.com" />
+        </div>
+        <button class="btn-primary" onclick="uploadFiles()"><span>Encrypt and Upload</span></button>
+      </div>
+
+      <div id="uploadProgress" class="progress-container" style="display:none;">
+        <div class="progress-steps">
+          <div id="step1" class="step"><div class="step-dot"></div><span>Keygen</span></div>
+          <div id="step2" class="step"><div class="step-dot"></div><span>AES</span></div>
+          <div id="step3" class="step"><div class="step-dot"></div><span>RSA</span></div>
+          <div id="step4" class="step"><div class="step-dot"></div><span>Upload</span></div>
+          <div id="step5" class="step"><div class="step-dot"></div><span>Done</span></div>
+        </div>
+        <div class="progress-bar-outer"><div id="progressBar" class="progress-bar-inner"></div></div>
+        <p id="progressMsg" class="progress-msg"></p>
+      </div>
+    </section>
+
+    <section class="hero-tile files-tile">
+      <div class="files-header">
+        <div>
+          <h2>Vault Files</h2>
+          <p>Owned and shared files in a unified table.</p>
+        </div>
+        <button class="btn-secondary small" onclick="loadFiles()">Refresh</button>
+      </div>
+      <div class="files-table-wrap">
+        <table class="files-table">
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Size</th>
+              <th>Uploaded</th>
+              <th>Owner</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="filesList">
+            <tr><td colspan="5" class="empty-state">Loading files...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="hero-tile stat storage-tile">
+      <p class="sidebar-label">Storage</p>
+      <div class="storage-bar"><div id="storageFill" class="storage-fill"></div></div>
+      <p id="storageText" class="storage-text">0 B used</p>
+    </aside>
+
+    <aside class="hero-tile stat key-tile">
+      <p class="sidebar-label">Key Health</p>
+      <div class="key-status">
+        <div class="key-item"><span class="key-dot green"></span><span>Public key active</span></div>
+        <div class="key-item"><span class="key-dot green"></span><span>Private key loaded</span></div>
+        <div class="key-item"><span class="key-dot amber"></span><span>AES per-file</span></div>
+      </div>
+      <button class="btn-secondary" onclick="exportKeys()">Export Keys</button>
+    </aside>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

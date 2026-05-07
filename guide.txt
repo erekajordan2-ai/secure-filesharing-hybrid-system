@@ -1,0 +1,146 @@
+NETLIFY DEPLOYMENT GUIDE (VaultShare / Secure-file-sharing-system)
+Date: 2026-05-04
+
+IMPORTANT FIRST
+- Netlify hosts static frontend and Netlify Functions.
+- Your current backend files (`server/server.js` and `public/api-bridge.php`) will NOT run directly on Netlify as-is.
+- Easiest working path:
+  1) Deploy frontend (`public/`) to Netlify.
+  2) Host backend API separately (Render, Railway, Fly.io, Firebase Functions, etc.).
+  3) Point frontend config to that backend URL.
+
+--------------------------------------------------
+A) QUICK DEPLOY (FRONTEND ONLY) WITH NETLIFY CLI
+--------------------------------------------------
+1) Open terminal in project root:
+   cd "c:\Users\JohnL_HCK\Music\Secure-file-sharing-system"
+
+2) Install Netlify CLI (global):
+   npm install -g netlify-cli
+
+3) Login to Netlify:
+   netlify login
+
+4) Initialize site (first time only):
+   netlify init
+
+   When prompted:
+   - "Create & configure a new site" -> Yes
+   - Team -> choose your team
+   - Site name -> optional (or auto-generate)
+   - Build command -> leave blank
+   - Publish directory -> public
+
+5) Deploy draft preview:
+   netlify deploy --dir=public
+
+6) Deploy to production:
+   netlify deploy --prod --dir=public
+
+After production deploy, Netlify returns your live URL.
+
+--------------------------------------------------
+B) NO-CLI DEPLOY (DRAG AND DROP)
+--------------------------------------------------
+1) Zip the `public` folder contents (not the full repo).
+2) Open Netlify dashboard.
+3) Go to Sites -> Add new site -> Deploy manually.
+4) Drag/drop your static files.
+
+--------------------------------------------------
+C) REQUIRED CONFIG FOR YOUR APP
+--------------------------------------------------
+Because your app currently uses Firebase from frontend JS, make sure:
+- `public/js/firebase-config.js` points to your real Firebase project values.
+- In Firebase Console -> Authentication:
+  - Add your Netlify domain to Authorized Domains.
+
+If you still call your Node API endpoints from frontend, set API base URL to your hosted backend domain (not localhost).
+
+Example (concept):
+- Development API: http://localhost:3000
+- Production API: https://your-api-domain.com
+
+--------------------------------------------------
+D) OPTIONAL netlify.toml (recommended)
+--------------------------------------------------
+Create `netlify.toml` in project root:
+
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+Why:
+- Ensures SPA-style fallback routing to index.html.
+
+--------------------------------------------------
+E) IF YOU WANT BACKEND ON NETLIFY TOO
+--------------------------------------------------
+Your current Express server cannot run as a long-lived server on Netlify.
+You must migrate routes into Netlify Functions, e.g.:
+- `netlify/functions/auth-login.js`
+- `netlify/functions/auth-register.js`
+- `netlify/functions/files-list.js`
+
+And then call endpoints like:
+- /.netlify/functions/auth-login
+
+Also, PHP (`api-bridge.php`) is not supported on Netlify runtime.
+If needed, convert that logic to JS function handlers.
+
+--------------------------------------------------
+F) MOST USEFUL COMMANDS
+--------------------------------------------------
+- Check linked site:
+  netlify status
+
+- Open site in browser:
+  netlify open
+
+- Pull env vars from Netlify:
+  netlify env:list
+
+- Set env var:
+  netlify env:set KEY_NAME "value"
+
+- Deploy preview:
+  netlify deploy --dir=public
+
+- Deploy production:
+  netlify deploy --prod --dir=public
+
+--------------------------------------------------
+G) TROUBLESHOOTING
+--------------------------------------------------
+1) Blank page after deploy
+- Check browser console.
+- Verify Firebase config values.
+- Verify script file paths are correct (`public/js/...`).
+
+2) Auth error: unauthorized-domain
+- Add Netlify URL to Firebase Authorized Domains.
+
+3) API calls fail (CORS / localhost)
+- You are still calling localhost in production.
+- Update API URL to your hosted backend URL.
+
+4) 404 on refresh (deep route)
+- Add `netlify.toml` redirect rule (Section D).
+
+--------------------------------------------------
+H) RECOMMENDED FOR YOUR CURRENT PROJECT
+--------------------------------------------------
+Best immediate setup:
+1) Deploy frontend on Netlify from `public`.
+2) Keep Firebase Auth + Firestore client usage as-is.
+3) Host Node backend separately if you still need server endpoints.
+4) Update frontend API endpoint configuration for production.
+
+If you want, next step I can generate:
+- `netlify.toml`
+- a production-safe API config switch (dev/prod)
+- and a checklist to migrate your Express routes into Netlify Functions.

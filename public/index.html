@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VaultShare - Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-ambient">
+    <div class="ambient-shape shape-one"></div>
+    <div class="ambient-shape shape-two"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <main class="auth-shell">
+    <section class="brand-column">
+      <div class="brand-lock">VS</div>
+      <p class="eyebrow">Secure File Exchange</p>
+      <h1>Move confidential files through an encrypted command center.</h1>
+      <p class="lead">Client-side AES-256 encryption, RSA key exchange, and zero plain uploads.</p>
+      <div class="auth-points">
+        <article>
+          <h3>Private by default</h3>
+          <p>Encryption starts before data leaves your browser session.</p>
+        </article>
+        <article>
+          <h3>Share with intent</h3>
+          <p>Files can be encrypted directly to recipient public keys.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel-column">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="loginTab" class="tab active" type="button" onclick="switchTab('login')">Login</button>
+          <button id="registerTab" class="tab" type="button" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <div id="loginForm" class="form-panel active">
+          <h2>Welcome back</h2>
+          <p>Continue to your encrypted workspace.</p>
+
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="you@company.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter password" />
+              <button type="button" class="eye-toggle" onclick="togglePassword('loginPassword', this)">Show</button>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="handleLogin()"><span>Authenticate</span></button>
+          <div id="loginMsg" class="msg"></div>
+        </div>
+
+        <div id="registerForm" class="form-panel">
+          <h2>Create account</h2>
+          <p>Provision your secure identity and key pair.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regName">Full name</label>
+              <input type="text" id="regName" placeholder="Jane Doe" />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input type="email" id="regEmail" placeholder="jane@company.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" placeholder="Minimum 8 characters" oninput="validateRegisterPasswords()" />
+              <button type="button" class="eye-toggle" onclick="togglePassword('regPassword', this)">Show</button>
+            </div>
+            <span id="regPasswordHint" class="password-hint">Use at least 8 characters.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="regConfirm">Confirm password</label>
+            <div class="password-wrap">
+              <input type="password" id="regConfirm" placeholder="Repeat password" oninput="validateRegisterPasswords()" />
+              <button type="button" class="eye-toggle" onclick="togglePassword('regConfirm', this)">Show</button>
+            </div>
+            <span id="regConfirmHint" class="password-hint">Re-enter your password.</span>
+          </div>
+
+          <button class="btn-primary" onclick="handleRegister()"><span>Create Account</span></button>
+          <div id="regMsg" class="msg"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
